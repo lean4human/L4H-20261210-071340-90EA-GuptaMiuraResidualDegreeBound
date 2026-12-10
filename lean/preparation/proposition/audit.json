@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The boundary d = 5 and the balanced case a = b are included. Every allowed integer is positive, so their natural-number representations preserve the inequalities and equality.",
+      "clause": "ordered-positive-splits",
+      "conclusion": "The same polynomial existence statement must hold for every split that passes these tests, with the original dependency on the chosen split.",
+      "definitions": "The two parts count strict minima and strict maxima separately. Section 5 uses this ordered pair to index the individual count, and Proposition 8.5 sums over positive ordered splits.",
+      "dependencies": "Lean compares natural numbers in the split hypotheses. On these positive integers, the comparisons and addition agree with the source arithmetic.",
+      "hypotheses": "The Lean clauses impose 5 ≤ d, positivity of both parts, a + b = d, and a ≤ b. Positivity of b is already implied by 1 ≤ a and a ≤ b.",
+      "nonvacuity": "The split d = 5, a = 1, b = 4 meets every hypothesis, and the dimension conditions then admit m = n = 9 and all larger sizes.",
+      "quantifiers": "Conjecture 8.3 quantifies over every integer d at least five and each ordered split of d. The target quantifies over the same data before selecting any polynomial.",
+      "scope_and_credit": "The full ordered domain comes from Gupta’s Conjecture 8.3 and includes the already treated small degrees as well as the general case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate test includes boundary and corner cells and uses only neighbors within the rectangle. The same distance formula applies on either axis.",
+      "clause": "grid-and-adjacency",
+      "conclusion": "A sum of the two nonnegative absolute coordinate differences equals one exactly when one is one and the other is zero, as required by the manuscript.",
+      "definitions": "Section 3 uses one-based coordinates and Manhattan distance one. Fin m × Fin n gives the corresponding coordinates by adding one to each index.",
+      "dependencies": "The reindexing preserves coordinate differences, so integer absolute differences in GuptaMiura.gdist implement the physical grid used in Section 3.",
+      "hypotheses": "In the evaluation region both dimensions are at least 2d − 1 ≥ 9. The finite coordinate ranges therefore have all four physical sides.",
+      "nonvacuity": "At the minimum covered dimensions m = n = 9 there are both interior and boundary cells, and, for example, (1,1) and (1,2) are adjacent.",
+      "quantifiers": "The coordinate ranges describe every grid cell, and the adjacency test applies to any pair of such cells in each admissible rectangle.",
+      "scope_and_credit": "The grid convention comes from Section 3, page 3. Lemma 8.2 supplies the dimensions in which this proposition evaluates the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The anchor is a corner, and every edge incident to it is still checked. No extra equation is imposed on a diagonal or on a point outside the grid.",
+      "clause": "canonical-height",
+      "conclusion": "GuptaMiura.IsCanonicalHeight says precisely that the full function satisfies the edge condition and has the prescribed value at the origin.",
+      "definitions": "A height function in Section 3 is a map into the integers, with absolute difference one across each edge and height zero at (1,1). The Lean predicates express these two conditions.",
+      "dependencies": "Along a path of length i + j − 2 from the origin, every step changes h by one in absolute value. Thus each cell has a finite interval of allowed heights.",
+      "hypotheses": "The evaluation bounds make the zero-indexed origin exist and be unique. The edge condition is imposed exactly when the grid points are adjacent.",
+      "nonvacuity": "The integer function h(i,j) = i + j − 2 on a one-based grid satisfies both height conditions, so they define a nonempty class.",
+      "quantifiers": "Every counted function has an integer value at each cell. The unit-height condition applies to every adjacent pair and the anchoring condition to the cell with both indices zero.",
+      "scope_and_credit": "This normalization is Gupta’s Section 3 convention and fixes the additive freedom while retaining the distinct normalized functions counted through Theorem 4.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only existing neighbors matter on the edge and at corners, in agreement with Section 3. All covered grids have more than one cell in each direction.",
+      "clause": "extrema-and-exact-counts",
+      "conclusion": "The separate Finset filters produce the minima and maxima. The residual definition then demands that their cardinalities be a and b respectively.",
+      "definitions": "At a minimum each existing neighbor has height h(v) + 1, and at a maximum each has height h(v) − 1. Under unit steps these are exactly the two strict extremum conditions.",
+      "dependencies": "The adjacency relation and unit-height condition give the operational meaning of each test. Theorem 4.6 identifies the strict minima with the apexes used in Lemma 7.3.",
+      "hypotheses": "The tests apply to the canonical height functions and their finite sets of cells. The split is imposed by the exact cardinality equalities in GuptaMiura.Residual.",
+      "nonvacuity": "An interior one-cone height function centered at (2,2) has one strict minimum and a strict maximum at each of the four corners in the covered rectangles.",
+      "quantifiers": "The minimum and maximum tests quantify over every neighbor of the tested cell. The resulting sets contain all cells that pass their respective tests.",
+      "scope_and_credit": "Gupta’s Sections 3 and 5 distinguish the two kinds of extrema. The target keeps the original split rather than aggregating the counts by d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a corner both incident side memberships are retained. Minima on several distinct sides can qualify if no one side contains them all.",
+      "clause": "physical-sides-and-residual",
+      "conclusion": "The residual subtype contains precisely the height functions counted by Lemma 7.3 through the Theorem 4.6 bijection. Its cardinality counts each complete function once.",
+      "definitions": "The physical sides are rows 1 and m and columns 1 and n. The Lean comparisons use one-based coordinates, so a corner satisfies both incident side tests.",
+      "dependencies": "Theorem 4.6 carries each height function to a unique configuration with its minima as apexes. Lemma 7.3 counts the complement of the four side families. The canonical height bound makes the subtype finite.",
+      "hypotheses": "The function is canonical and has exactly a minima and b maxima. The residual clause applies the side test only to the minima.",
+      "nonvacuity": "For d = 5, a = 1, b = 4, h(i,j) = |i−2| + |j−2| − 2 is a residual height function for every m,n ≥ 9, since its one minimum is interior.",
+      "quantifiers": "Each disjunct quantifies over all strict minima of a fixed height function on one specified side. Residual membership negates the full disjunction over the four sides.",
+      "scope_and_credit": "The count is Gupta’s per-split remainder R, with the complete function as the counting object. This includes all residual configurations of the specified split.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a = 1 the minimum must be off the boundary. With multiple minima the test also allows boundary minima that share no common side.",
+      "clause": "exact-split-and-common-side-exclusion",
+      "conclusion": "The counted class consists precisely of normalized functions with the exact split and no physical side shared by every minimum.",
+      "definitions": "GuptaMiura.Residual conjoins canonical height, the exact minimum and maximum counts, and the negation of the common-side disjunction.",
+      "dependencies": "Theorem 4.6 gives a bijection to admissible configurations. Its apex identification and Lemma 7.3 equate this subtype with the per-split remainder.",
+      "hypotheses": "The split requires positive a and b. Each cardinality equality is a separate condition on the corresponding finite set of extrema.",
+      "nonvacuity": "At d = 5 the split (1,4) has an example at every admitted pair of dimensions by taking the one-cone height centered at (2,2).",
+      "quantifiers": "For each admissible pair of dimensions the subtype checks each candidate function on the whole grid with the chosen split held fixed.",
+      "scope_and_credit": "Gupta’s per-split remainder counts all and only these configurations. Neither a quotient of functions nor the broader degree-d vertex count enters the subtype.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound permits degree equal to d − 3 as well as lower degrees. The zero polynomial also satisfies the bound, as required for a vanishing residual count.",
+      "clause": "rational-polynomial-and-total-degree",
+      "conclusion": "The same polynomial for each split has total degree at most d − 3. One degree bound on each variable would allow mixed monomials of greater total degree.",
+      "definitions": "MvPolynomial (Fin 2) ℚ gives two variables with rational coefficients. Its totalDegree measures the sum of the exponents in each monomial, taking the maximum.",
+      "dependencies": "The count is rational-valued after coercion from its finite cardinality. On the product of two infinite integer tails, two rational polynomials with the same evaluations are identical.",
+      "hypotheses": "The assumptions on d make d − 3 an ordinary nonnegative integer bound. Lemma 8.2 and the rational interpolation in Lemma 9.9 supply the polynomial interpretation of R.",
+      "nonvacuity": "For d = 5 the bound is two, and evaluating across the infinite rectangle is a substantive joint requirement on a single polynomial.",
+      "quantifiers": "There is an existential polynomial binder for each allowed d,a,b. The binders for both grid dimensions occur after the polynomial and the total-degree bound.",
+      "scope_and_credit": "The degree inequality is Gupta’s Conjecture 8.3. Lemma 8.2 proves per-variable polynomiality and Theorem 10.3 proves the degree inequality for the separable subfamily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at m = 2d − 1 or n = 2d − 1 is included. The positivity of the lower bound justifies using natural-number dimensions for the source integer region.",
+      "clause": "uniform-evaluation",
+      "conclusion": "Exact equality P(m,n) = R(m,n) is required throughout that rectangle. The statement asserts the degree bound in its positive direction.",
+      "definitions": "The eval map sends index zero of Fin 2 to the rational value of m and the remaining index to the rational value of n. Its result equals the coerced residual cardinality.",
+      "dependencies": "Lemma 8.2 connects the remainder polynomial to the count on this rectangle. Theorem 9.10’s sharper region concerns the total vertex count E_d.",
+      "hypotheses": "Both m and n must be at least 2d − 1, the region specifically used for the per-split remainder in Lemma 8.2.",
+      "nonvacuity": "The rectangle contains the point with m = n = 2d − 1 and both unbounded integer tails. Its evaluations characterize the chosen polynomial.",
+      "quantifiers": "For the already chosen polynomial, the target quantifies over all m and n separately and imposes the threshold on each dimension.",
+      "scope_and_credit": "This is the evaluation region of Gupta’s per-split statement. The subsequent TrureTuring proof is credited separately from the original statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83a0f466517b8866d7bd59127b72d2fd6a93593f74510ca981065321df307204",
+  "repository": "lean4human/L4H-20261210-071340-90EA-GuptaMiuraResidualDegreeBound",
+  "reviewer_operation": "site-review-054LgWdQMx6DPnErEfjdUHyHmN50xivZ8Cge39Cgn8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean agree with arXiv:2607.05567v3 on the entire Conjecture 8.3. Section 3 supplies the integer unit-edge height functions and their strict extrema. Theorem 4.6 makes the minima the apexes of unique configurations, and Lemma 7.3 expresses the remainder by excluding every function whose minima share a side. The eight clauses cover the split, grid, normalization, extrema, residual membership and count, total degree and uniform evaluation. Lemmas 8.2 and 9.9 identify the rational bivariate polynomial whose total degree is bounded for each split in Conjecture 8.3. Every evaluation takes place in the inclusive rectangle m,n ≥ 2d−1 with the same polynomial chosen for the split.",
+  "source_digest": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337",
+  "target_id": "proposition"
+}
