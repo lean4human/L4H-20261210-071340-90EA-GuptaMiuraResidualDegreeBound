@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $d,a,b$ with $d\\ge 5$, $1\\le a\\le b$, and $a+b=d$",
+      "id": "ordered-positive-splits",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The grid has cells $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$. Two cells are adjacent when they differ by one in a single coordinate and agree in the other.",
+      "id": "grid-and-adjacency",
+      "lean_fragment": "abbrev GuptaMiura.Cell (m n : ℕ) := Fin m × Fin n\n\nvariable {m n : ℕ}\n\ndef GuptaMiura.gdist (p q : GuptaMiura.Cell m n) : ℤ :=\n  ((((p.1.val : ℤ) - q.1.val).natAbs + ((p.2.val : ℤ) - q.2.val).natAbs : ℕ) : ℤ)\n\ndef GuptaMiura.adj (p q : GuptaMiura.Cell m n) : Prop := GuptaMiura.gdist p q = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized integer height function $h$ satisfies $h(1,1)=0$ and $|h(u)-h(v)|=1$ on every edge.",
+      "id": "canonical-height",
+      "lean_fragment": "def GuptaMiura.IsHeight (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  ∀ p q, GuptaMiura.adj p q → |h p - h q| = 1\n\ndef GuptaMiura.IsStrictLocalMin (h : GuptaMiura.Cell m n → ℤ)\n    (p : GuptaMiura.Cell m n) : Prop :=\n  ∀ q, GuptaMiura.adj p q → h q = h p + 1\n\ndef GuptaMiura.IsStrictLocalMax (h : GuptaMiura.Cell m n → ℤ)\n    (p : GuptaMiura.Cell m n) : Prop :=\n  ∀ q, GuptaMiura.adj p q → h q = h p - 1\n\ndef GuptaMiura.IsCanonicalHeight (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  GuptaMiura.IsHeight h ∧ ∀ p : GuptaMiura.Cell m n, p.1.val = 0 → p.2.val = 0 → h p = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a strict local minimum $v$ every existing neighbor has height $h(v)+1$. At a strict local maximum $v$ every existing neighbor has height $h(v)-1$.",
+      "id": "extrema-and-exact-counts",
+      "lean_fragment": "def GuptaMiura.IsStrictLocalMin (h : GuptaMiura.Cell m n → ℤ)\n    (p : GuptaMiura.Cell m n) : Prop :=\n  ∀ q, GuptaMiura.adj p q → h q = h p + 1\n\ndef GuptaMiura.IsStrictLocalMax (h : GuptaMiura.Cell m n → ℤ)\n    (p : GuptaMiura.Cell m n) : Prop :=\n  ∀ q, GuptaMiura.adj p q → h q = h p - 1\n\ndef GuptaMiura.IsCanonicalHeight (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  GuptaMiura.IsHeight h ∧ ∀ p : GuptaMiura.Cell m n, p.1.val = 0 → p.2.val = 0 → h p = 0\n\nnoncomputable def GuptaMiura.minima (h : GuptaMiura.Cell m n → ℤ) :\n    Finset (GuptaMiura.Cell m n) := by\n  classical\n  exact Finset.univ.filter (GuptaMiura.IsStrictLocalMin h)\n\nnoncomputable def GuptaMiura.maxima (h : GuptaMiura.Cell m n → ℤ) :\n    Finset (GuptaMiura.Cell m n) := by\n  classical\n  exact Finset.univ.filter (GuptaMiura.IsStrictLocalMax h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four sides are the rows $i=1$, $i=m$ and the columns $j=1$, $j=n$. A corner belongs to both incident sides. Count each distinct normalized function once.",
+      "id": "physical-sides-and-residual",
+      "lean_fragment": "/-- Each disjunct tests one physical side in one-based coordinates. -/\ndef GuptaMiura.MinimaShareSide (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  (∀ p ∈ GuptaMiura.minima h, (p.1.val : ℤ) + 1 = 1) ∨\n  (∀ p ∈ GuptaMiura.minima h, (p.1.val : ℤ) + 1 = (m : ℤ)) ∨\n  (∀ p ∈ GuptaMiura.minima h, (p.2.val : ℤ) + 1 = 1) ∨\n  (∀ p ∈ GuptaMiura.minima h, (p.2.val : ℤ) + 1 = (n : ℤ))\n\ndef GuptaMiura.Residual (a b : ℕ) (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  GuptaMiura.IsCanonicalHeight h ∧ (GuptaMiura.minima h).card = a ∧\n    (GuptaMiura.maxima h).card = b ∧ ¬ GuptaMiura.MinimaShareSide h\n\n/-- Cardinality of the residual class of normalized height functions. -/\nnoncomputable def GuptaMiura.residualCount (a b m n : ℕ) : ℕ :=\n  Nat.card {h : GuptaMiura.Cell m n → ℤ // GuptaMiura.Residual a b h}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly $a$ strict local minima and $b$ strict local maxima for which no one boundary side contains all the minima.",
+      "id": "exact-split-and-common-side-exclusion",
+      "lean_fragment": "def GuptaMiura.Residual (a b : ℕ) (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  GuptaMiura.IsCanonicalHeight h ∧ (GuptaMiura.minima h).card = a ∧\n    (GuptaMiura.maxima h).card = b ∧ ¬ GuptaMiura.MinimaShareSide h\n\n/-- Cardinality of the residual class of normalized height functions. -/\nnoncomputable def GuptaMiura.residualCount (a b m n : ℕ) : ℕ :=\n  Nat.card {h : GuptaMiura.Cell m n → ℤ // GuptaMiura.Residual a b h}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every such split there is a single polynomial $P_{a,b}(X,Y)\\in\\mathbb{Q}[X,Y]$ of total degree at most $d-3$ such that",
+      "id": "rational-polynomial-and-total-degree",
+      "lean_fragment": "  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →\n    ∃ p : MvPolynomial (Fin 2) ℚ, p.totalDegree ≤ d - 3 ∧\n      ∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_{a,b}(m,n)=R_{a,b}(m,n)\\qquad\\text{for all integers }m,n\\ge 2d-1.\n$$",
+      "id": "uniform-evaluation",
+      "lean_fragment": "    ∃ p : MvPolynomial (Fin 2) ℚ, p.totalDegree ≤ d - 3 ∧\n      ∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →\n        MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (m : ℚ) else (n : ℚ)) p =\n          (GuptaMiura.residualCount a b m n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2905b0cde50825353a98892c1dd89a3fb5706495",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether each positive ordered split has one rational bivariate polynomial of total degree at most d−3 counting the remainder throughout the rectangle of Lemma 8.2.",
+      "credit": "Chakshu Gupta formulated Conjecture 8.3 and established per-split polynomiality and the separable bound. The paper verifies the bound through degree seven, proves the degree-eight case, and credits Simon Watts with an independent degree-eight proof. The fixed TrureTuring declaration proves the full conjecture.",
+      "motivation": "The number of degree-d vertices in the Miura-ori flip graph becomes a count of normalized height functions. Gupta isolates a single-side contribution whose degree-(d−2) part is explicit.",
+      "statement": "For integers $d,a,b$ with $d\\ge 5$, $1\\le a\\le b$, and $a+b=d$, let $R_{a,b}(m,n)$ count the normalized integer height functions on the $m\\times n$ grid with exactly $a$ strict local minima and $b$ strict local maxima for which no one boundary side contains all the minima.\n\nShow that for every such split there is a single polynomial $P_{a,b}(X,Y)\\in\\mathbb{Q}[X,Y]$ of total degree at most $d-3$ such that\n$$\nP_{a,b}(m,n)=R_{a,b}(m,n)\\qquad\\text{for all integers }m,n\\ge 2d-1.\n$$",
+      "title": "Gupta’s Miura-ori Residual Degree Bound (Conjecture 8.3)"
+    },
+    "zh": {
+      "contribution": "目标要求每个正整数有序拆分存在一个总次数至多为 d−3 的有理二元多项式，在引理 8.2 的整个矩形范围内给出余项计数。",
+      "credit": "Chakshu Gupta 提出猜想 8.3，证明逐拆分多项式性及可分离情形的次数界。论文验证至 d=7，并证明 d=8 的情形，同时致谢 Simon Watts 对 d=8 的独立证明。固定的 TrureTuring 声明证明完整猜想。",
+      "motivation": "三浦折叠翻转图中度数为 d 的顶点可用归一化高度函数计数。Gupta 将极小值同处一条边的构型单独计数并确定其 d−2 次齐次部分。",
+      "statement": "设整数 $d\\ge 5$，且整数 $a,b$ 满足 $1\\le a\\le b$ 与 $a+b=d$。令 $R_{a,b}(m,n)$ 为 $m\\times n$ 网格上满足以下条件的归一化整数高度函数的个数。这些函数恰有 $a$ 个严格局部极小值格和 $b$ 个严格局部极大值格，且没有一条边包含所有严格局部极小值格。\n\n证明对每个这样的拆分 $(a,b)$，存在一个总次数至多为 $d-3$ 的多项式 $P_{a,b}(X,Y)\\in\\mathbb{Q}[X,Y]$，使得\n$$\nP_{a,b}(m,n)=R_{a,b}(m,n)\\qquad\\text{对所有整数 }m,n\\ge 2d-1.\n$$",
+      "title": "Gupta 的三浦折叠余项次数界（猜想 8.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071340-90EA-GuptaMiuraResidualDegreeBound",
+  "review_scope": {
+    "boundary_cases": "The target includes d=5, balanced splits, and either dimension equal to 2d−1. Only existing neighbors are tested and each corner belongs to both incident sides.",
+    "correspondence": {
+      "conclusion": "There is one rational two-variable polynomial per split with total degree at most d−3, which agrees with the complete residual count at every admissible pair of dimensions.",
+      "correspondence": "Adding one to both Fin indices preserves adjacency and the four side tests. The Lean subtype counts the same full functions, and the existential polynomial precedes the two dimension binders.",
+      "definitions": "Section 3 and Theorem 4.6 identify configurations with anchored integer unit-edge heights. Lemma 7.3 defines the remainder by the absence of a common side for all minima.",
+      "hypotheses": "The split is positive and ordered with sum d ≥ 5, and Lemma 8.2 supplies the separate lower bounds m,n ≥ 2d−1 for evaluation.",
+      "reviewer": "site-review-054LgWdQMx6DPnErEfjdUHyHmN50xivZ8Cge39Cgn8c",
+      "scope": "This target is Conjecture 8.3 for per-split remainders on Lemma 8.2’s region. Proposition 8.4 gives its consequence for the degree-d vertex count.",
+      "source_statement": "Gupta, arXiv:2607.05567v3, Conjecture 8.3, page 14, bounds the total degree of every ordered positive split remainder for d ≥ 5."
+    },
+    "dependencies": "The source correspondence uses Section 3, Theorem 4.6, Lemma 7.3, Lemma 8.2 and rational interpolation in Lemma 9.9. The frozen proposition imports Mathlib.",
+    "domains": "Positive integers for d,a,b and the evaluated dimensions are represented by natural numbers with the original bounds. Heights are integers and polynomial coefficients are rational.",
+    "nonvacuity": "The split (d,a,b)=(5,1,4) and all m,n ≥ 9 are admissible. The normalized Manhattan cone with apex at (2,2) has four strict maxima and a single interior minimum.",
+    "preparer": "site-publication-2905b0cde50825353a98892c1dd89a3fb5706495",
+    "reviewer": "site-review-054LgWdQMx6DPnErEfjdUHyHmN50xivZ8Cge39Cgn8c",
+    "source_sha256": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337",
+    "target_digest": "c75f5e4f5d13679b53295d63441411aee4e569fb9a8b66abd7482c25acd1b0c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "locator": "§8, Conjecture 8.3 (Degree bound), p. 14. The evaluation region is given by Lemma 8.2, pp. 13–14. See §3, p. 3, for height functions, Theorem 4.6, p. 7, for their bijection with configurations, and Lemma 7.3, pp. 12–13, for the remainder.",
+    "path": "README.md",
+    "prior_credit": "Gupta proves per-split polynomiality in Lemma 8.2 and the degree bound for separable configurations in Theorem 10.3. The paper verifies the bound through d = 7 and proves the d = 8 case in Corollary 11.1. Gupta credits Simon Watts with an independent proof at d = 8. The cited TrureTuring declaration proves the full conjecture in Lean.",
+    "revision": "2905b0cde50825353a98892c1dd89a3fb5706495",
+    "sha256": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337"
+  },
+  "source_digest": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337",
+  "sources": {
+    "README.md": {
+      "sha256": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Grid and height predicates adapted from the TrureTuring Miura formalization,\n-- which credits Chakshu Gupta's lab sources under CC BY 4.0.\n-- https://creativecommons.org/licenses/by/4.0/\n\nabbrev GuptaMiura.Cell (m n : ℕ) := Fin m × Fin n\n\nvariable {m n : ℕ}\n\ndef GuptaMiura.gdist (p q : GuptaMiura.Cell m n) : ℤ :=\n  ((((p.1.val : ℤ) - q.1.val).natAbs + ((p.2.val : ℤ) - q.2.val).natAbs : ℕ) : ℤ)\n\ndef GuptaMiura.adj (p q : GuptaMiura.Cell m n) : Prop := GuptaMiura.gdist p q = 1\n\ndef GuptaMiura.IsHeight (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  ∀ p q, GuptaMiura.adj p q → |h p - h q| = 1\n\ndef GuptaMiura.IsStrictLocalMin (h : GuptaMiura.Cell m n → ℤ)\n    (p : GuptaMiura.Cell m n) : Prop :=\n  ∀ q, GuptaMiura.adj p q → h q = h p + 1\n\ndef GuptaMiura.IsStrictLocalMax (h : GuptaMiura.Cell m n → ℤ)\n    (p : GuptaMiura.Cell m n) : Prop :=\n  ∀ q, GuptaMiura.adj p q → h q = h p - 1\n\ndef GuptaMiura.IsCanonicalHeight (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  GuptaMiura.IsHeight h ∧ ∀ p : GuptaMiura.Cell m n, p.1.val = 0 → p.2.val = 0 → h p = 0\n\nnoncomputable def GuptaMiura.minima (h : GuptaMiura.Cell m n → ℤ) :\n    Finset (GuptaMiura.Cell m n) := by\n  classical\n  exact Finset.univ.filter (GuptaMiura.IsStrictLocalMin h)\n\nnoncomputable def GuptaMiura.maxima (h : GuptaMiura.Cell m n → ℤ) :\n    Finset (GuptaMiura.Cell m n) := by\n  classical\n  exact Finset.univ.filter (GuptaMiura.IsStrictLocalMax h)\n\n/-- Each disjunct tests one physical side in one-based coordinates. -/\ndef GuptaMiura.MinimaShareSide (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  (∀ p ∈ GuptaMiura.minima h, (p.1.val : ℤ) + 1 = 1) ∨\n  (∀ p ∈ GuptaMiura.minima h, (p.1.val : ℤ) + 1 = (m : ℤ)) ∨\n  (∀ p ∈ GuptaMiura.minima h, (p.2.val : ℤ) + 1 = 1) ∨\n  (∀ p ∈ GuptaMiura.minima h, (p.2.val : ℤ) + 1 = (n : ℤ))\n\ndef GuptaMiura.Residual (a b : ℕ) (h : GuptaMiura.Cell m n → ℤ) : Prop :=\n  GuptaMiura.IsCanonicalHeight h ∧ (GuptaMiura.minima h).card = a ∧\n    (GuptaMiura.maxima h).card = b ∧ ¬ GuptaMiura.MinimaShareSide h\n\n/-- Cardinality of the residual class of normalized height functions. -/\nnoncomputable def GuptaMiura.residualCount (a b m n : ℕ) : ℕ :=\n  Nat.card {h : GuptaMiura.Cell m n → ℤ // GuptaMiura.Residual a b h}\n\n/-- Conjecture 8.3 on the region of Lemma 8.2, with one polynomial per split. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d a b : ℕ, 5 ≤ d → 1 ≤ a → 1 ≤ b → a + b = d → a ≤ b →\n    ∃ p : MvPolynomial (Fin 2) ℚ, p.totalDegree ≤ d - 3 ∧\n      ∀ m n : ℕ, 2 * d - 1 ≤ m → 2 * d - 1 ≤ n →\n        MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (m : ℚ) else (n : ℚ)) p =\n          (GuptaMiura.residualCount a b m n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "c75f5e4f5d13679b53295d63441411aee4e569fb9a8b66abd7482c25acd1b0c7"
+  },
+  "target_id": "proposition"
+}
