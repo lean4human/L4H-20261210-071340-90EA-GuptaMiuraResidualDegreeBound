@@ -24,6 +24,30 @@
           "value": "由原文命题 8.4，此次数界确定了三浦折叠翻转图的度数计数多项式的 $d-2$ 次齐次部分，即 $4(m^{d-2}+n^{d-2})/(d-2)!$。这一部分全部来自极小值格同处于一条边的高度函数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes d=5, balanced splits, and either dimension equal to 2d−1. Only existing neighbors are tested and each corner belongs to both incident sides.",
+        "correspondence": {
+          "conclusion": "There is one rational two-variable polynomial per split with total degree at most d−3, which agrees with the complete residual count at every admissible pair of dimensions.",
+          "correspondence": "Adding one to both Fin indices preserves adjacency and the four side tests. The Lean subtype counts the same full functions, and the existential polynomial precedes the two dimension binders.",
+          "definitions": "Section 3 and Theorem 4.6 identify configurations with anchored integer unit-edge heights. Lemma 7.3 defines the remainder by the absence of a common side for all minima.",
+          "hypotheses": "The split is positive and ordered with sum d ≥ 5, and Lemma 8.2 supplies the separate lower bounds m,n ≥ 2d−1 for evaluation.",
+          "reviewer": "site-review-054LgWdQMx6DPnErEfjdUHyHmN50xivZ8Cge39Cgn8c",
+          "scope": "This target is Conjecture 8.3 for per-split remainders on Lemma 8.2’s region. Proposition 8.4 gives its consequence for the degree-d vertex count.",
+          "source_statement": "Gupta, arXiv:2607.05567v3, Conjecture 8.3, page 14, bounds the total degree of every ordered positive split remainder for d ≥ 5."
+        },
+        "dependencies": "The source correspondence uses Section 3, Theorem 4.6, Lemma 7.3, Lemma 8.2 and rational interpolation in Lemma 9.9. The frozen proposition imports Mathlib.",
+        "domains": "Positive integers for d,a,b and the evaluated dimensions are represented by natural numbers with the original bounds. Heights are integers and polynomial coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "d85eb5bec1e50ce858fb52ff795fed0b8c18f92faa50d7d7bcb72d92dbdcad51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83a0f466517b8866d7bd59127b72d2fd6a93593f74510ca981065321df307204"
+        },
+        "nonvacuity": "The split (d,a,b)=(5,1,4) and all m,n ≥ 9 are admissible. The normalized Manhattan cone with apex at (2,2) has four strict maxima and a single interior minimum.",
+        "preparer": "site-publication-2905b0cde50825353a98892c1dd89a3fb5706495",
+        "reviewer": "site-review-054LgWdQMx6DPnErEfjdUHyHmN50xivZ8Cge39Cgn8c",
+        "source_sha256": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337",
+        "target_digest": "c75f5e4f5d13679b53295d63441411aee4e569fb9a8b66abd7482c25acd1b0c7"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "2905b0cde50825353a98892c1dd89a3fb5706495",
         "sha256": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c75f5e4f5d13679b53295d63441411aee4e569fb9a8b66abd7482c25acd1b0c7"
     }
   }
