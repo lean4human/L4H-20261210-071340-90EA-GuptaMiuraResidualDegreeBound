@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071340-90EA-GuptaMiuraResidualDegreeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $d,a,b$ with $d\\ge 5$, $1\\le a\\le b$, and $a+b=d$, let $R_{a,b}(m,n)$ count the normalized integer height functions on the $m\\times n$ grid with exactly $a$ strict local minima and $b$ strict local maxima for which no one boundary side contains all the minima.\n\nShow that for every such split there is a single polynomial $P_{a,b}(X,Y)\\in\\mathbb{Q}[X,Y]$ of total degree at most $d-3$ such that\n$$\nP_{a,b}(m,n)=R_{a,b}(m,n)\\qquad\\text{for all integers }m,n\\ge 2d-1.\n$$",
+          "title": "Gupta’s Miura-ori Residual Degree Bound (Conjecture 8.3)",
+          "value": "By Proposition 8.4 of the paper, the bound gives the degree-$(d-2)$ homogeneous part of the Miura-ori flip-graph vertex count, $4(m^{d-2}+n^{d-2})/(d-2)!$. It comes entirely from height functions whose minima share one boundary side."
+        },
+        "zh": {
+          "statement": "设整数 $d\\ge 5$，且整数 $a,b$ 满足 $1\\le a\\le b$ 与 $a+b=d$。令 $R_{a,b}(m,n)$ 为 $m\\times n$ 网格上满足以下条件的归一化整数高度函数的个数。这些函数恰有 $a$ 个严格局部极小值格和 $b$ 个严格局部极大值格，且没有一条边包含所有严格局部极小值格。\n\n证明对每个这样的拆分 $(a,b)$，存在一个总次数至多为 $d-3$ 的多项式 $P_{a,b}(X,Y)\\in\\mathbb{Q}[X,Y]$，使得\n$$\nP_{a,b}(m,n)=R_{a,b}(m,n)\\qquad\\text{对所有整数 }m,n\\ge 2d-1.\n$$",
+          "title": "Gupta 的三浦折叠余项次数界（猜想 8.3）",
+          "value": "由原文命题 8.4，此次数界确定了三浦折叠翻转图的度数计数多项式的 $d-2$ 次齐次部分，即 $4(m^{d-2}+n^{d-2})/(d-2)!$。这一部分全部来自极小值格同处于一条边的高度函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chakshu Gupta"
+        ],
+        "locator": "§8, Conjecture 8.3 (Degree bound), p. 14. The evaluation region is given by Lemma 8.2, pp. 13–14. See §3, p. 3, for height functions, Theorem 4.6, p. 7, for their bijection with configurations, and Lemma 7.3, pp. 12–13, for the remainder.",
+        "path": "README.md",
+        "prior_credit": "Gupta proves per-split polynomiality in Lemma 8.2 and the degree bound for separable configurations in Theorem 10.3. The paper verifies the bound through d = 7 and proves the d = 8 case in Corollary 11.1. Gupta credits Simon Watts with an independent proof at d = 8. The cited TrureTuring declaration proves the full conjecture in Lean.",
+        "revision": "2905b0cde50825353a98892c1dd89a3fb5706495",
+        "sha256": "18b1cd3bbcca477a416618b24aa3d09d707a5530ed1b65fa1e264d639d62d337"
+      },
+      "state": "preparing",
+      "target_digest": "c75f5e4f5d13679b53295d63441411aee4e569fb9a8b66abd7482c25acd1b0c7"
+    }
+  }
 }
