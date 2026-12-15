@@ -2,14 +2,40 @@
 import Target
 import D5.S3.Combinatorics.Geometry.MiuraResolution
 
-open D5.S3.Combinatorics.Geometry.MiuraResidualCount
+open D5.S3.Combinatorics.Geometry
+open MiuraResidualCount
+
+private theorem gupta_miura_canonical_height_iff {m n : ℕ}
+    (h : GuptaMiura.Cell m n → ℤ) :
+    GuptaMiura.IsCanonicalHeight h ↔ MiuraHeightEnvelope.IsCanonicalHeight h := by
+  simp only [GuptaMiura.IsCanonicalHeight, MiuraHeightEnvelope.IsCanonicalHeight,
+    GuptaMiura.IsHeight, MiuraHeightEnvelope.IsHeight, GuptaMiura.adj,
+    MiuraHeightEnvelope.adj, GuptaMiura.gdist, MiuraHeightEnvelope.gdist]
+
+private theorem gupta_miura_minima_eq {m n : ℕ} (h : GuptaMiura.Cell m n → ℤ) :
+    GuptaMiura.minima h = minima h := by
+  classical
+  apply Finset.ext
+  intro p
+  simp only [GuptaMiura.minima, minima, Finset.mem_filter, Finset.mem_univ, true_and,
+    GuptaMiura.IsStrictLocalMin, MiuraHeightEnvelope.IsStrictLocalMin,
+    GuptaMiura.adj, MiuraHeightEnvelope.adj, GuptaMiura.gdist, MiuraHeightEnvelope.gdist]
+
+private theorem gupta_miura_maxima_eq {m n : ℕ} (h : GuptaMiura.Cell m n → ℤ) :
+    GuptaMiura.maxima h = maxima h := by
+  classical
+  apply Finset.ext
+  intro p
+  simp only [GuptaMiura.maxima, maxima, Finset.mem_filter, Finset.mem_univ, true_and,
+    GuptaMiura.IsStrictLocalMax, MiuraHeightEnvelope.IsStrictLocalMax,
+    GuptaMiura.adj, MiuraHeightEnvelope.adj, GuptaMiura.gdist, MiuraHeightEnvelope.gdist]
 
 private theorem gupta_miura_share_side_iff {m n : ℕ} (h : GuptaMiura.Cell m n → ℤ) :
     GuptaMiura.MinimaShareSide h ↔
       ∃ side : Side, AllOnSide
         (fun p : GuptaMiura.Cell m n => ((p.1.val : ℤ) + 1, (p.2.val : ℤ) + 1))
         (minima h) (m : ℤ) (n : ℤ) side := by
-  unfold GuptaMiura.MinimaShareSide
+  simp only [GuptaMiura.MinimaShareSide, gupta_miura_minima_eq h]
   constructor
   · rintro (ht | hb | hl | hr)
     · exact ⟨.top, ht⟩
@@ -25,8 +51,8 @@ private theorem gupta_miura_share_side_iff {m n : ℕ} (h : GuptaMiura.Cell m n 
 
 private theorem gupta_miura_residual_iff {a b m n : ℕ} (h : GuptaMiura.Cell m n → ℤ) :
     GuptaMiura.Residual a b h ↔ Residual a b h := by
-  unfold GuptaMiura.Residual Residual
-  rw [gupta_miura_share_side_iff]
+  simp only [GuptaMiura.Residual, Residual, gupta_miura_canonical_height_iff h,
+    gupta_miura_minima_eq h, gupta_miura_maxima_eq h, gupta_miura_share_side_iff h]
 
 private theorem gupta_miura_count_eq (a b m n : ℕ) (hm : 1 ≤ m) (hn : 1 ≤ n) :
     GuptaMiura.residualCount a b m n = residualCount a b m n hm hn := by
